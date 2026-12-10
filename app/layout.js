@@ -20,6 +20,7 @@ import "./notes/notes.css";
 import "./ai/ai.css";
 import "./shared/shared.css";
 import "./modern-ui.css";
+import "./desktop.css";
 import ChatWidget from "./components/ChatWidget";
 import CallWidget from "./components/CallWidget";
 import BackgroundEffects from "./components/BackgroundEffects";
