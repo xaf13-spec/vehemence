@@ -1,5 +1,2 @@
-import { redirect } from "next/navigation";
-
-export default function RemovedSectionRedirect() {
-  redirect("/games");
-}
+import MusicClient from "./MusicClient";
+export default function MusicPage(){return <MusicClient/>;}

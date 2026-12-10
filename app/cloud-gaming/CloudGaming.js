@@ -1,0 +1,6 @@
+const providers = [
+  {name:"Xbox Cloud Gaming",description:"Stream supported console games with your Xbox account.",href:"https://play.xbox.com/en-ca",mark:"X"},
+  {name:"GeForce NOW",description:"Stream supported PC games from connected game stores.",href:"https://play.geforcenow.com/",mark:"G"},
+  {name:"Amazon Luna",description:"Explore the games available through Luna.",href:"https://luna.amazon.com/",mark:"L"}
+];
+export default function CloudGaming(){return <main className="music-page cloud-page"><header className="music-hero"><div><p className="eyebrow">VEHEMENCE / PLAY</p><h1>Cloud gaming</h1><p>Real game streaming services, all in one place.</p></div></header><section className="music-section"><div className="music-section-heading"><div><h2>Choose a platform</h2><p>Launch the provider in a new tab for login and controller compatibility.</p></div></div><div className="cloud-grid">{providers.map(p=><a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="cloud-card"><span className="cloud-mark">{p.mark}</span><strong>{p.name}</strong><span>{p.description}</span><span className="cloud-launch">Launch ↗</span></a>)}</div></section><p className="browser-help">Game availability, subscriptions, device support and regional access depend on each provider. This is a launcher, not a hosted game-streaming server.</p></main>;}

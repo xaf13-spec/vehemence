@@ -65,7 +65,7 @@ export default function Login() {
           </form>
         </>}
         <p className="auth-footer">forgot your password? <Link href="/recover">recover account</Link></p>
-        <p className="auth-footer">don't have an account? <Link href="/signup?rules=accepted">create one</Link></p>
+        <p className="auth-footer">don't have an account? <Link href="/rules">create one</Link></p>
       </div>
     </main>
   );

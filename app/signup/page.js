@@ -11,6 +11,7 @@ export default function Signup() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
+  const [accountCreated, setAccountCreated] = useState(false);
 
   useEffect(() => {
     const accepted = new URLSearchParams(window.location.search).get("rules") === "accepted";
@@ -26,6 +27,7 @@ export default function Signup() {
       const formData = new FormData(event.currentTarget);
       const result = method === "email" ? await signupEmail(formData) : await signup(formData);
       if (result?.error) {
+        setAccountCreated(Boolean(result.accountCreated));
         setError(result.error);
         setLoading(false);
         return;
@@ -54,19 +56,20 @@ export default function Signup() {
         </> : <>
           <div className="auth-form">
             <div className="auth-methods">
-              <button type="button" className={method === "username" ? "primary-button" : "secondary-button"} onClick={() => { setMethod("username"); setError(""); }}>username + password</button>
-              <button type="button" className={method === "email" ? "primary-button" : "secondary-button"} onClick={() => { setMethod("email"); setError(""); }}>email + verification</button>
+              <button type="button" disabled={loading || accountCreated} className={method === "username" ? "primary-button" : "secondary-button"} onClick={() => { setMethod("username"); setError(""); }}>username + password</button>
+              <button type="button" disabled={loading || accountCreated} className={method === "email" ? "primary-button" : "secondary-button"} onClick={() => { setMethod("email"); setError(""); }}>email + verification</button>
             </div>
           </div>
           <form className="auth-form" onSubmit={handleSubmit}>
             <input type="hidden" name="rulesAccepted" value="accepted" />
             {method === "username" ? <>
-              <label>username<input name="username" type="text" placeholder="choose a username" minLength={3} maxLength={20} required /></label>
-              <label>password<input name="password" type="password" placeholder="create a password" required /></label>
-              <label>confirm password<input name="confirmPassword" type="password" placeholder="confirm your password" required /></label>
+              <label>username<input name="username" type="text" autoComplete="username" placeholder="choose a username" minLength={3} maxLength={20} required /></label>
+              <label>password<input name="password" type="password" autoComplete="new-password" placeholder="create a password" required /></label>
+              <label>confirm password<input name="confirmPassword" type="password" autoComplete="new-password" placeholder="confirm your password" required /></label>
             </> : <label>email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>}
-            {error && <p className="auth-error">{error}</p>}
-            <button type="submit" className="primary-button" disabled={loading}>{loading ? "please wait..." : method === "email" ? "send verification link" : "create account"}</button>
+            {error && <p className="auth-error" role="alert">{error}</p>}
+            {accountCreated && <p className="auth-footer"><Link href="/login">Log in to your new account</Link></p>}
+            <button type="submit" className="primary-button" disabled={loading || accountCreated}>{loading ? "please wait..." : method === "email" ? "send verification link" : "create account"}</button>
           </form>
         </>}
         <p className="auth-footer">already have an account? <Link href="/login">log in</Link></p>

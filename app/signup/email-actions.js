@@ -25,6 +25,7 @@ async function sendEmail(to, subject, html) {
 
 export async function signupEmail(formData) {
   if (!db) return { error: "Database connection is not configured." };
+  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) return { error: "Email signup is temporarily unavailable. You can still create a username and password account." };
   const email = formData.get("email")?.toString().trim().toLowerCase();
   const rulesAccepted = formData.get("rulesAccepted")?.toString() === "accepted";
   if (!rulesAccepted) return { error: "You must accept the Vehemence rules first." };

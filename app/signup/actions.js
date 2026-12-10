@@ -50,7 +50,7 @@ export async function signup(formData) {
 
     if (sessionError) {
       console.error("Signup session insert failed:", sessionError);
-      return { error: "Your account was created, but the sessions table could not create a login session. Check the sessions table schema." };
+      return { accountCreated: true, error: "Your account was created, but automatic login failed. Try logging in with your new username and password." };
     }
 
     const cookieStore = await cookies();

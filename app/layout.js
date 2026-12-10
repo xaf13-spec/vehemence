@@ -13,6 +13,8 @@ import "./friends/friends.css";
 import "./social-dashboard.css";
 import "./social-controls.css";
 import "./games/games.css";
+import "./music/music.css";
+import "./cloud-gaming/cloud-gaming.css";
 import "./browser/browser.css";
 import "./notes/notes.css";
 import "./ai/ai.css";
