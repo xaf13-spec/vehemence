@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import LocalPlayer from "./LocalPlayer";
 const spotifyPlaylists = [
   {
     id: "0U28P0QVB1QRxpqp5IHOlH",
@@ -84,10 +85,10 @@ export default function MusicClient(){
   const [error,setError]=useState("");
   function choose(item){setSelection(item);setError("");try{localStorage.setItem("vehemence_last_played",JSON.stringify({id:item.id,name:item.name,creator:item.creator,type:item.type,at:Date.now()}));window.dispatchEvent(new Event("vehemence-music-last-played"))}catch{}}
   return <main className="music-page"><section className="music-hero"><div><p className="eyebrow">VEHEMENCE / LISTEN</p><h1>Music</h1><p>Play your favorite tracks and playlists with official music players.</p></div></section>
-  <section className="music-section"><div className="music-section-heading"><div><h2>Now playing</h2><p>Choose a playlist or paste a Spotify or SoundCloud link.</p></div></div>
+  <LocalPlayer/>
+  <section className="music-section"><div className="music-section-heading"><div><h2>Online players</h2><p>Choose a playlist or paste a Spotify or SoundCloud link.</p></div></div>
   <form className="music-form" onSubmit={e=>{e.preventDefault();const item=parseLink(link);if(item)choose(item);else setError("Paste a full Spotify or SoundCloud track or playlist URL.")}}><input aria-label="Music link" type="url" value={link} onChange={e=>setLink(e.target.value)} placeholder="https://open.spotify.com/track/…" required/><button className="primary-button">Load player</button></form>
   {error&&<p className="auth-error" role="alert">{error}</p>}
-  <div className="music-provider-links"><a className="secondary-button" href="https://open.spotify.com/search" target="_blank" rel="noopener noreferrer">Search Spotify ↗</a><a className="secondary-button" href="https://soundcloud.com/search" target="_blank" rel="noopener noreferrer">Search SoundCloud ↗</a></div>
   {selection?<><h3>{selection.name}</h3><iframe key={selection.src} className="music-embed" title={selection.name} src={selection.src} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen/><button type="button" className="secondary-button" onClick={()=>setSelection(null)}>Close player</button></>:<p>Nothing loaded yet. Select a playlist below to start.</p>}
   <p className="browser-help">Playback and track availability depend on the provider, your account and region. The player may require signing in.</p></section><section className="music-section"><h2>Featured playlists</h2><div className="music-picker">{spotifyPlaylists.map(item=><button key={item.id} type="button" aria-pressed={selection?.id===item.id} onClick={()=>choose(preset(item))}>{item.name}<small>{item.creator}</small></button>)}</div></section></main>;
 }

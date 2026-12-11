@@ -5,8 +5,8 @@ import {isOwnerAccount} from "./owner-actions";
 const apps=[
  {path:"/games",name:"Games",icon:"▦",color:"#8b79fa",detail:"Browser game library"},
  {path:"/cloud-gaming",name:"Cloud",icon:"☁",color:"#5db9ed",detail:"Cloud gaming providers"},
- {path:"/music",name:"Music",icon:"♫",color:"#ec80a8",detail:"Spotify & SoundCloud"},
- {path:"/browser",name:"Browser",icon:"◎",color:"#6eb5f0",detail:"Web shortcuts & search"},
+ {path:"/music",name:"Music",icon:"♫",color:"#ec80a8",detail:"Local audio & official music players"},
+ {path:"/browser",name:"Browser",icon:"◎",color:"#6eb5f0",detail:"Embedded web viewer"},
  {path:"/movies",name:"Movies / TV",icon:"▶",color:"#f3a06f",detail:"Entertainment"},
  {path:"/friends",name:"Friends",icon:"♧",color:"#67cfa8",detail:"Your community"},
  {path:"/notes",name:"Notes",icon:"▤",color:"#e7ca72",detail:"Personal notes"},
