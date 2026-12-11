@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极速摩托 - Moto Racer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .game-header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .game-header p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .game-canvas-wrapper {
+            position: relative;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .game-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: opacity 0.3s;
+        }
+
+        .game-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .game-overlay h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-overlay p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .start-btn {
+            padding: 15px 50px;
+            font-size: 1.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-box .label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-box .value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .controls-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .controls-info h3 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .control-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .key {
+            background: white;
+            padding: 5px 12px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            color: #667eea;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .game-header h1 {
+                font-size: 2em;
+            }
+
+            .game-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🏍️ 极速摩托</h1>
+            <p>Moto Racer - 在公路上飞驰</p>
+        </div>
+
+        <div class="game-canvas-wrapper">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+                <h2>极速摩托</h2>
+                <p>使用键盘方向键控制摩托车左右移动</p>
+                <button class="start-btn" id="startBtn">开始游戏</button>
+            </div>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-box">
+                <div class="label">速度</div>
+                <div class="value" id="speedDisplay">0 km/h</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">距离</div>
+                <div class="value" id="distanceDisplay">0 m</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">时间</div>
+                <div class="value" id="timeDisplay">00:00</div>
+            </div>
+        </div>
+
+        <div class="controls-info">
+            <h3>🎮 操作说明</h3>
+            <div class="controls-grid">
+                <div class="control-item">
+                    <span class="key">↑</span>
+                    <span>加速</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">↓</span>
+                    <span>减速</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">←</span>
+                    <span>向左移动</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">→</span>
+                    <span>向右移动</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game Configuration
+        const CONFIG = {
+            canvasWidth: 800,
+            canvasHeight: 600,
+            roadWidth: 400,
+            maxSpeed: 20,
+            minSpeed: 5,
+            acceleration: 0.1,
+            deceleration: 0.05,
+            lateralSpeed: 6,
+            roadCurveIntensity: 0.3
+        };
+
+        // Game State
+        const game = {
+            canvas: null,
+            ctx: null,
+            isRunning: false,
+            startTime: 0,
+            elapsedTime: 0,
+            roadOffset: 0,
+            distance: 0
+        };
+
+        // Player Motorcycle
+        const player = {
+            x: CONFIG.canvasWidth / 2,
+            y: CONFIG.canvasHeight - 150,
+            width: 40,
+            height: 80,
+            speed: CONFIG.minSpeed,
+            targetX: CONFIG.canvasWidth / 2
+        };
+
+        // Road segments
+        let roadSegments = [];
+        const segmentHeight = 10;
+        const totalSegments = Math.ceil(CONFIG.canvasHeight / segmentHeight) + 5;
+
+        // Scenery objects (buildings, trees, etc.)
+        let sceneryObjects = [];
+
+        // Road curves
+        let roadCurve = 0;
+        let targetCurve = 0;
+
+        // Input handling
+        const keys = {
+            up: false,
+            down: false,
+            left: false,
+            right: false
+        };
+
+        // Initialize Game
+        function init() {
+            game.canvas = document.getElementById('gameCanvas');
+            game.ctx = game.canvas.getContext('2d');
+
+            // Event listeners
+            document.getElementById('startBtn').addEventListener('click', startGame);
+            document.addEventListener('keydown', handleKeyDown);
+            document.addEventListener('keyup', handleKeyUp);
+
+            // Initialize road segments
+            initRoad();
+
+            // Initialize scenery
+            initScenery();
+
+            // Initial draw
+            drawGame();
+        }
+
+        // Initialize road segments
+        function initRoad() {
+            roadSegments = [];
+            for (let i = 0; i < totalSegments; i++) {
+                roadSegments.push({
+                    y: i * segmentHeight,
+                    curve: 0
+                });
+            }
+        }
+
+        // Initialize scenery
+        function initScenery() {
+            sceneryObjects = [];
+            for (let i = 0; i < 20; i++) {
+                addSceneryObject(i * 100 + Math.random() * 50);
+            }
+        }
+
+        // Add scenery object
+        function addSceneryObject(y) {
+            const isLeft = Math.random() > 0.5;
+            const type = Math.random();
+
+            sceneryObjects.push({
+                y: y,
+                x: isLeft ? Math.random() * 150 : CONFIG.canvasWidth - Math.random() * 150,
+                type: type < 0.4 ? 'tree' : (type < 0.7 ? 'building' : 'house'),
+                side: isLeft ? 'left' : 'right',
+                scale: 0.5 + Math.random() * 0.5
+            });
+        }
+
+        // Start Game
+        function startGame() {
+            const overlay = document.getElementById('gameOverlay');
+            overlay.classList.add('hidden');
+
+            resetGame();
+            game.isRunning = true;
+            game.startTime = Date.now();
+            gameLoop();
+        }
+
+        // Reset Game
+        function resetGame() {
+            player.x = CONFIG.canvasWidth / 2;
+            player.targetX = CONFIG.canvasWidth / 2;
+            player.speed = CONFIG.minSpeed;
+            game.roadOffset = 0;
+            game.distance = 0;
+            game.elapsedTime = 0;
+            roadCurve = 0;
+            targetCurve = 0;
+            initScenery();
+        }
+
+        // Handle Key Down
+        function handleKeyDown(e) {
+            if (!game.isRunning) return;
+
+            switch(e.key) {
+                case 'ArrowUp':
+                case 'w':
+                case 'W':
+                    keys.up = true;
+                    e.preventDefault();
+                    break;
+                case 'ArrowDown':
+                case 's':
+                case 'S':
+                    keys.down = true;
+                    e.preventDefault();
+                    break;
+                case 'ArrowLeft':
+                case 'a':
+                case 'A':
+                    keys.left = true;
+                    e.preventDefault();
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                case 'D':
+                    keys.right = true;
+                    e.preventDefault();
+                    break;
+            }
+        }
+
+        // Handle Key Up
+        function handleKeyUp(e) {
+            switch(e.key) {
+                case 'ArrowUp':
+                case 'w':
+                case 'W':
+                    keys.up = false;
+                    break;
+                case 'ArrowDown':
+                case 's':
+                case 'S':
+                    keys.down = false;
+                    break;
+                case 'ArrowLeft':
+                case 'a':
+                case 'A':
+                    keys.left = false;
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                case 'D':
+                    keys.right = false;
+                    break;
+            }
+        }
+
+        // Game Loop
+        function gameLoop() {
+            if (!game.isRunning) return;
+
+            update();
+            drawGame();
+            updateUI();
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Update Game State
+        function update() {
+            // Speed control
+            if (keys.up) {
+                player.speed = Math.min(player.speed + CONFIG.acceleration, CONFIG.maxSpeed);
+            }
+            if (keys.down) {
+                player.speed = Math.max(player.speed - CONFIG.deceleration, CONFIG.minSpeed);
+            }
+
+            // Lateral movement
+            if (keys.left) {
+                player.targetX -= CONFIG.lateralSpeed;
+            }
+            if (keys.right) {
+                player.targetX += CONFIG.lateralSpeed;
+            }
+
+            // Random road curves
+            if (Math.random() < 0.02) {
+                targetCurve = (Math.random() - 0.5) * CONFIG.roadCurveIntensity;
+            }
+
+            // Smooth curve transition
+            roadCurve += (targetCurve - roadCurve) * 0.02;
+
+            // Apply curve to player position
+            player.targetX += roadCurve * player.speed;
+
+            // Keep player within road bounds
+            const roadLeft = (CONFIG.canvasWidth - CONFIG.roadWidth) / 2 + 50;
+            const roadRight = (CONFIG.canvasWidth + CONFIG.roadWidth) / 2 - 50;
+            player.targetX = Math.max(roadLeft, Math.min(roadRight, player.targetX));
+
+            // Smooth player movement
+            player.x += (player.targetX - player.x) * 0.1;
+
+            // Update road offset (scrolling effect)
+            game.roadOffset += player.speed;
+            game.distance += player.speed * 0.1;
+
+            // Update scenery
+            updateScenery();
+
+            // Update time
+            game.elapsedTime = Date.now() - game.startTime;
+        }
+
+        // Update scenery positions
+        function updateScenery() {
+            sceneryObjects.forEach(obj => {
+                obj.y += player.speed;
+
+                // Reset object when it goes off screen
+                if (obj.y > CONFIG.canvasHeight + 100) {
+                    obj.y = -100;
+                    obj.x = obj.side === 'left' ? Math.random() * 150 : CONFIG.canvasWidth - Math.random() * 150;
+                    obj.type = Math.random() < 0.4 ? 'tree' : (Math.random() < 0.7 ? 'building' : 'house');
+                }
+            });
+        }
+
+        // Draw Game
+        function drawGame() {
+            const ctx = game.ctx;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, CONFIG.canvasWidth, CONFIG.canvasHeight);
+
+            // Draw sky gradient
+            const skyGradient = ctx.createLinearGradient(0, 0, 0, CONFIG.canvasHeight);
+            skyGradient.addColorStop(0, '#87CEEB');
+            skyGradient.addColorStop(0.6, '#E0F6FF');
+            skyGradient.addColorStop(1, '#98D8AA');
+            ctx.fillStyle = skyGradient;
+            ctx.fillRect(0, 0, CONFIG.canvasWidth, CONFIG.canvasHeight);
+
+            // Draw scenery (behind road)
+            drawScenery(ctx, true);
+
+            // Draw road
+            drawRoad(ctx);
+
+            // Draw scenery (in front of road)
+            drawScenery(ctx, false);
+
+            // Draw player motorcycle
+            drawPlayer(ctx);
+        }
+
+        // Draw road
+        function drawRoad(ctx) {
+            const roadLeft = (CONFIG.canvasWidth - CONFIG.roadWidth) / 2;
+            const roadRight = roadLeft + CONFIG.roadWidth;
+
+            // Road surface
+            ctx.fillStyle = '#555';
+            ctx.fillRect(roadLeft, 0, CONFIG.roadWidth, CONFIG.canvasHeight);
+
+            // Road edges
+            ctx.fillStyle = '#FF6B6B';
+            ctx.fillRect(roadLeft - 5, 0, 5, CONFIG.canvasHeight);
+            ctx.fillRect(roadRight, 0, 5, CONFIG.canvasHeight);
+
+            // Road lines
+            ctx.strokeStyle = '#FFF';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([40, 30]);
+            ctx.lineDashOffset = -game.roadOffset;
+
+            // Center line
+            ctx.beginPath();
+            ctx.moveTo(CONFIG.canvasWidth / 2, 0);
+            ctx.lineTo(CONFIG.canvasWidth / 2, CONFIG.canvasHeight);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+
+            // Lane markers
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([20, 20]);
+            ctx.lineDashOffset = -game.roadOffset;
+
+            // Left lane
+            ctx.beginPath();
+            ctx.moveTo(CONFIG.canvasWidth / 2 - CONFIG.roadWidth / 4, 0);
+            ctx.lineTo(CONFIG.canvasWidth / 2 - CONFIG.roadWidth / 4, CONFIG.canvasHeight);
+            ctx.stroke();
+
+            // Right lane
+            ctx.beginPath();
+            ctx.moveTo(CONFIG.canvasWidth / 2 + CONFIG.roadWidth / 4, 0);
+            ctx.lineTo(CONFIG.canvasWidth / 2 + CONFIG.roadWidth / 4, CONFIG.canvasHeight);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+        }
+
+        // Draw scenery
+        function drawScenery(ctx, behind) {
+            sceneryObjects.forEach(obj => {
+                if (obj.y < -50 || obj.y > CONFIG.canvasHeight + 50) return;
+
+                const drawBehind = (obj.type === 'building' || obj.type === 'house');
+
+                if (drawBehind !== behind) return;
+
+                ctx.save();
+                ctx.translate(obj.x, obj.y);
+                ctx.scale(obj.scale, obj.scale);
+
+                if (obj.type === 'tree') {
+                    drawTree(ctx);
+                } else if (obj.type === 'building') {
+                    drawBuilding(ctx);
+                } else if (obj.type === 'house') {
+                    drawHouse(ctx);
+                }
+
+                ctx.restore();
+            });
+        }
+
+        // Draw tree
+        function drawTree(ctx) {
+            // Trunk
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(-5, 0, 10, 30);
+
+            // Foliage
+            ctx.fillStyle = '#228B22';
+            ctx.beginPath();
+            ctx.arc(0, -10, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#2E8B2E';
+            ctx.beginPath();
+            ctx.arc(0, -25, 15, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Draw building
+        function drawBuilding(ctx) {
+            // Building body
+            ctx.fillStyle = '#D3D3D3';
+            ctx.fillRect(-30, -60, 60, 60);
+
+            // Windows
+            ctx.fillStyle = '#87CEEB';
+            for (let i = 0; i < 3; i++) {
+                for (let j = 0; j < 3; j++) {
+                    ctx.fillRect(-25 + i * 18, -55 + j * 18, 12, 12);
+                }
+            }
+        }
+
+        // Draw house
+        function drawHouse(ctx) {
+            // House body
+            ctx.fillStyle = '#F5DEB3';
+            ctx.fillRect(-25, -40, 50, 40);
+
+            // Roof
+            ctx.fillStyle = '#8B0000';
+            ctx.beginPath();
+            ctx.moveTo(-30, -40);
+            ctx.lineTo(0, -60);
+            ctx.lineTo(30, -40);
+            ctx.closePath();
+            ctx.fill();
+
+            // Door
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(-8, -20, 16, 20);
+
+            // Window
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(-18, -30, 10, 10);
+            ctx.fillRect(8, -30, 10, 10);
+        }
+
+        // Draw player motorcycle
+        function drawPlayer(ctx) {
+            ctx.save();
+            ctx.translate(player.x, player.y);
+
+            // Motorcycle shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.beginPath();
+            ctx.ellipse(0, 35, 25, 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Motorcycle body
+            ctx.fillStyle = '#2196F3';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 20, 35, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Seat
+            ctx.fillStyle = '#1976D2';
+            ctx.beginPath();
+            ctx.ellipse(0, -10, 15, 20, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Windshield
+            ctx.fillStyle = 'rgba(135, 206, 235, 0.7)';
+            ctx.beginPath();
+            ctx.moveTo(-12, -25);
+            ctx.lineTo(-8, -40);
+            ctx.lineTo(8, -40);
+            ctx.lineTo(12, -25);
+            ctx.closePath();
+            ctx.fill();
+
+            // Rider body
+            ctx.fillStyle = '#FF5722';
+            ctx.beginPath();
+            ctx.ellipse(0, -30, 12, 18, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Rider head
+            ctx.fillStyle = '#FFC0CB';
+            ctx.beginPath();
+            ctx.arc(0, -45, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Helmet
+            ctx.fillStyle = '#E91E63';
+            ctx.beginPath();
+            ctx.arc(0, -48, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Helmet visor
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+            ctx.beginPath();
+            ctx.ellipse(0, -48, 8, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Wheels
+            ctx.fillStyle = '#333';
+            ctx.beginPath();
+            ctx.ellipse(-15, 25, 8, 12, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.ellipse(15, 25, 8, 12, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Speed lines when moving fast
+            if (player.speed > 15) {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.lineWidth = 2;
+                for (let i = 0; i < 5; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(-20 + i * 10, -60);
+                    ctx.lineTo(-20 + i * 10, -80 - Math.random() * 20);
+                    ctx.stroke();
+                }
+            }
+
+            ctx.restore();
+        }
+
+        // Update UI
+        function updateUI() {
+            // Speed
+            const speedKmh = Math.abs(Math.round(player.speed * 8));
+            document.getElementById('speedDisplay').textContent = `${speedKmh} km/h`;
+
+            // Distance
+            const distance = Math.round(game.distance);
+            document.getElementById('distanceDisplay').textContent = `${distance} m`;
+
+            // Time
+            document.getElementById('timeDisplay').textContent = formatTime(game.elapsedTime);
+        }
+
+        // Format Time
+        function formatTime(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Initialize on load
+        window.onload = init;
+    </script>
+</body>
+</html>

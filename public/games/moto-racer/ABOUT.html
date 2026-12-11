@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 - 极速摩托</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #764ba2;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #444;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95em;
+            margin: 0;
+        }
+
+        .tech-stack {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .tech-item::before {
+            content: "▸";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .controls-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .controls-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .control-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-item .key {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-right: 10px;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .about-container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .control-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <a href="index.html" class="back-link">← 返回游戏</a>
+
+        <h1>🏍️ 极速摩托</h1>
+        <p class="subtitle">Moto Racer - 一款轻量级的网页摩托车赛车游戏</p>
+
+        <h2>游戏简介</h2>
+        <p>
+            极速摩托是一款基于HTML5 Canvas技术的单页面摩托车赛车游戏，灵感来源于经典游戏《暴力摩托》（Road Rash）。
+            游戏采用极简设计，无需下载安装，打开浏览器即可畅玩。
+        </p>
+        <p>
+            在椭圆形赛道上驾驶你的摩托车，体验速度与激情的完美结合。游戏支持流畅的物理引擎、精准的操控响应，
+            以及精美的视觉效果，为你带来纯粹的游戏乐趣。
+        </p>
+
+        <h2>游戏特色</h2>
+        <div class="features">
+            <div class="feature-card">
+                <h3>🎮 流畅操控</h3>
+                <p>基于物理引擎的真实驾驶手感，支持键盘方向键和WASD键控制</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏁 赛道挑战</h3>
+                <p>完成3圈比赛，每圈需通过所有检查点，测试你的驾驶技巧</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ 极速体验</h3>
+                <p>实时速度显示，感受从起步到极速的加速快感</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎨 精美界面</h3>
+                <p>渐变色彩搭配淡雅背景，视觉效果舒适，长时间游玩不疲劳</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 实时数据</h3>
+                <p>仪表盘显示速度、圈数和时间，让你随时掌握比赛进度</p>
+            </div>
+            <div class="feature-card">
+                <h3>🌐 即开即玩</h3>
+                <p>单文件设计，无需加载外部资源，打开即可开始游戏</p>
+            </div>
+        </div>
+
+        <h2>技术栈</h2>
+        <div class="tech-stack">
+            <div class="tech-item">HTML5 Canvas - 2D图形渲染</div>
+            <div class="tech-item">原生JavaScript - 游戏逻辑与物理引擎</div>
+            <div class="tech-item">CSS3 - 精美界面与动画效果</div>
+            <div class="tech-item">requestAnimationFrame - 60fps流畅动画</div>
+            <div class="tech-item">响应式设计 - 自适应各种屏幕尺寸</div>
+        </div>
+
+        <h2>游戏玩法</h2>
+        <div class="controls-section">
+            <h3>操作说明</h3>
+            <div class="control-grid">
+                <div class="control-item">
+                    <span class="key">↑</span> 或 <span class="key">W</span> - 加速前进
+                </div>
+                <div class="control-item">
+                    <span class="key">↓</span> 或 <span class="key">S</span> - 刹车减速
+                </div>
+                <div class="control-item">
+                    <span class="key">←</span> 或 <span class="key">A</span> - 向左转向
+                </div>
+                <div class="control-item">
+                    <span class="key">→</span> 或 <span class="key">D</span> - 向右转向
+                </div>
+            </div>
+        </div>
+
+        <h2>游戏规则</h2>
+        <p>
+            游戏目标是在椭圆形赛道上完成3圈比赛。赛道上设有4个检查点（CP1-CP4），
+            你需要按顺序通过所有检查点才能完成一圈。离开赛道会减速，需要重新回到赛道上才能保持高速。
+        </p>
+        <p>
+            游戏会记录你的完成时间，尝试创造最佳成绩吧！
+        </p>
+
+        <h2>设计理念</h2>
+        <p>
+            极速摩托遵循"简约而不简单"的设计理念。游戏采用轻量级架构，单个HTML文件包含所有功能，
+            无需额外的依赖或配置。界面设计注重用户体验，白色外框配合淡雅渐变背景，让玩家专注于游戏本身。
+        </p>
+
+        <div class="footer">
+            <p>
+                用 ❤️ 打造 | 开源项目 |
+                <a href="https://github.com/yourusername/moto-racer" target="_blank">GitHub</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85em;">
+                © 2026 Moto Racer. 体验速度，享受激情。
+            </p>
+        </div>
+    </div>
+</body>
+</html>

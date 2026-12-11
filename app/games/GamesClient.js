@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 const games = [
+  { id: "motorcycle-game", name: "Motorcycle Game", category: "Racing", description: "Ride across hilly terrain with physics-based balance and throttle controls.", playUrl: "/games/motorcycle-game/index.html" },
+  { id: "moto-racer", name: "Moto Racer", category: "Racing", description: "Race three laps around a track and hit every checkpoint.", playUrl: "/games/moto-racer/index.html" },
   { id: "street-court", name: "Street Court", category: "Sports", description: "An original arcade basketball challenge. Move, aim and time your shots against the clock.", playUrl: "/games/street-court/index.html" },
   {
     id: "2048",
@@ -167,6 +169,7 @@ const games = [
 const categories = ["All", ...new Set(games.map((game) => game.category))];
 
 const symbols = {
+  "motorcycle-game": "🏍", "moto-racer": "🏁",
   "street-court": "🏀",
   "pacman": "◉", "2048": "▦", "bowling": "🎳", "checkers": "🔵", "gomoku": "⚫", "hoop-shot": "🏀", "mini-golf": "⛳", "penalty-kick": "⚽", "mancala": "🫘", "rush-hour": "🚗", "mahjong-link": "🀄", "hanoi": "🗼", "air-hockey": "◉", "ant-flap": "✳", "ant-jump": "↗",
   "battleship": "▤", "block-drop": "▦", "breakout": "▥", "bubble-shooter": "◌",
