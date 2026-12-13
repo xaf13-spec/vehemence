@@ -34,3 +34,5 @@
 .browser-library-item span{font-size:11px;font-weight:700}
 .browser-library-item small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:9px}
 @media(max-width:800px){.browser-extra-actions{order:5;flex-basis:100%;justify-content:flex-end}.browser-tabbar{min-height:40px}.browser-tab{max-width:150px}}
+
+.browser-approved-reader{padding:28px;min-height:55vh;background:#f8f8fc;color:#222435}.browser-approved-reader .eyebrow{color:#55566a;overflow-wrap:anywhere}.browser-approved-reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.7 system-ui,sans-serif;margin-top:22px}.browser-toolbar select.browser-address{background:#22232e;color:#f5f4ff}
