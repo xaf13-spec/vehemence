@@ -46,30 +46,30 @@ export default function Signup() {
   }
 
   return (
-    <main className="auth-page">
-      <div className="auth-card">
-        <p className="eyebrow">VEHEMENCE</p>
-        <h1>create account</h1>
+    <main className="auth-page vos-auth-page">
+      <div className="auth-card vos-auth-card">
+        <div className="vos-auth-brand"><span className="vos-auth-mark" aria-hidden="true">v</span><span>vehemence <small>OS</small></span></div>
+        <h1>Create account</h1><p className="vos-auth-intro">Your workspace starts here.</p>
         {!rulesAccepted ? <p className="auth-footer">redirecting to the rules...</p> : emailSent ? <>
           <p className="auth-footer">if email sending is configured, a verification link is on its way. check your inbox and spam folder.</p>
           <p className="auth-footer"><Link href="/login">back to login</Link></p>
         </> : <>
           <div className="auth-form">
             <div className="auth-methods">
-              <button type="button" disabled={loading || accountCreated} className={method === "username" ? "primary-button" : "secondary-button"} onClick={() => { setMethod("username"); setError(""); }}>username + password</button>
-              <button type="button" disabled={loading || accountCreated} className={method === "email" ? "primary-button" : "secondary-button"} onClick={() => { setMethod("email"); setError(""); }}>email + verification</button>
+              <button type="button" disabled={loading || accountCreated} className="vos-auth-tab" aria-pressed={method === "username"} onClick={() => { setMethod("username"); setError(""); }}>Username</button>
+              <button type="button" disabled={loading || accountCreated} className="vos-auth-tab" aria-pressed={method === "email"} onClick={() => { setMethod("email"); setError(""); }}>Email</button>
             </div>
           </div>
           <form className="auth-form" onSubmit={handleSubmit}>
             <input type="hidden" name="rulesAccepted" value="accepted" />
             {method === "username" ? <>
-              <label>username<input name="username" type="text" autoComplete="username" placeholder="choose a username" minLength={3} maxLength={20} required /></label>
-              <label>password<input name="password" type="password" autoComplete="new-password" placeholder="create a password" required /></label>
-              <label>confirm password<input name="confirmPassword" type="password" autoComplete="new-password" placeholder="confirm your password" required /></label>
-            </> : <label>email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>}
+              <label>Username<input name="username" type="text" autoComplete="username" placeholder="choose a username" minLength={3} maxLength={20} required /></label>
+              <label>Password<input name="password" type="password" autoComplete="new-password" placeholder="create a password" required /></label>
+              <label>Confirm password<input name="confirmPassword" type="password" autoComplete="new-password" placeholder="confirm your password" required /></label>
+            </> : <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>}
             {error && <p className="auth-error" role="alert">{error}</p>}
             {accountCreated && <p className="auth-footer"><Link href="/login">Log in to your new account</Link></p>}
-            <button type="submit" className="primary-button" disabled={loading || accountCreated}>{loading ? "please wait..." : method === "email" ? "send verification link" : "create account"}</button>
+            <button type="submit" className="primary-button vos-auth-submit" disabled={loading || accountCreated}>{loading ? "please wait..." : method === "email" ? "Send verification link" : "Create account"}</button>
           </form>
         </>}
         <p className="auth-footer">already have an account? <Link href="/login">log in</Link></p>
